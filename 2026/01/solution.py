@@ -11,8 +11,11 @@ def read_file() -> list[int]:
 def main():
     ids = read_file()
     counts = Counter(ids)
-    result = math.prod(x for x, _ in counts.most_common(3))
-    print(result)
+    part1 = math.prod(x for x, _ in counts.most_common(3))
+    part2 = math.prod(x for x, _ in counts.most_common()[-3:])
+
+    print(f"Part 1: {part1}")
+    print(f"Part 2: {part2}")
 
 
 if __name__ == '__main__':

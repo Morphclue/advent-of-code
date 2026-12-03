@@ -16,11 +16,10 @@ def count_squares(trees, allow_rotation=False) -> int:
             delta_x = x2 - x1
             delta_y = y2 - y1
 
-            if delta_x == delta_y == 0:
+            if delta_x <= 0 or delta_y < 0:
                 continue
 
-            is_rotated = delta_x != 0 and delta_y != 0
-            if not allow_rotation and is_rotated:
+            if not allow_rotation and delta_y != 0:
                 continue
 
             c = (x2 - delta_y, y2 + delta_x)
@@ -29,7 +28,7 @@ def count_squares(trees, allow_rotation=False) -> int:
             if c in trees and d in trees:
                 count += 1
 
-    return count // 4
+    return count
 
 
 def main():
